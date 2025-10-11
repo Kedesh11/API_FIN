@@ -53,13 +53,13 @@ class Settings(BaseSettings):
     OPEN_BANKING_API_KEY: Optional[str] = None
     
     # OpenAI Configuration
-    OPENAI_API_KEY: Optional[str] = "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"
-    OPENAI_MODEL_TRANSACTION: str = "gpt-4-turbo-preview"
-    OPENAI_MODEL_INVESTMENT: str = "gpt-4"
-    OPENAI_MODEL_ANOMALY: str = "gpt-4-turbo-preview"
-    OPENAI_MODEL_CHAT: str = "gpt-5"
-    OPENAI_MAX_TOKENS: int = 4000
-    OPENAI_TEMPERATURE: float = 0.3
+    OPENAI_API_KEY: Optional[str] = os.getenv("OPENAI_API_KEY")
+    OPENAI_MODEL_TRANSACTION: str = os.getenv("OPENAI_MODEL_TRANSACTION")
+    OPENAI_MODEL_INVESTMENT: str = os.getenv("OPENAI_MODEL_INVESTMENT")
+    OPENAI_MODEL_ANOMALY: str = os.getenv("OPENAI_MODEL_ANOMALY")
+    OPENAI_MODEL_CHAT: str = os.getenv("OPENAI_MODEL_CHAT")
+    OPENAI_MAX_TOKENS: int = os.getenv("OPENAI_MAX_TOKENS")
+    OPENAI_TEMPERATURE: float = os.getenv("OPENAI_TEMPERATURE")
     # Optional Fernet key for encryption (preferred if provided)
     FERNET_KEY: Optional[str] = None
     
