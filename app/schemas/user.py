@@ -30,8 +30,8 @@ class UserUpdate(BaseModel):
     first_name: Optional[str] = Field(None, min_length=1, max_length=100)
     last_name: Optional[str] = Field(None, min_length=1, max_length=100)
     phone: Optional[str] = None
-    currency: Optional[str] = Field(None, regex="^[A-Z]{3}$")
-    language: Optional[str] = Field(None, regex="^[a-z]{2}$")
+    currency: Optional[str] = Field(None, pattern="^[A-Z]{3}$")
+    language: Optional[str] = Field(None, pattern="^[a-z]{2}$")
     timezone: Optional[str] = None
     notification_preferences: Optional[Dict[str, Any]] = None
     consent_marketing: Optional[bool] = None

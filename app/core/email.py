@@ -4,22 +4,39 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# Configuration email
-mail_config = ConnectionConfig(
-    MAIL_USERNAME=settings.MAIL_USERNAME,
-    MAIL_PASSWORD=settings.MAIL_PASSWORD,
-    MAIL_FROM=settings.MAIL_FROM or settings.MAIL_USERNAME,
-    MAIL_PORT=settings.MAIL_PORT,
-    MAIL_SERVER=settings.MAIL_SERVER,
-    MAIL_FROM_NAME=settings.MAIL_FROM_NAME,
-    MAIL_TLS=settings.MAIL_TLS,
-    MAIL_SSL=settings.MAIL_SSL,
-    USE_CREDENTIALS=True,
-    VALIDATE_CERTS=True
-)
+# Configuration email optionnelle
+mail_config = None
+fastmail = None
 
-# Instance FastMail
-fastmail = FastMail(mail_config)
+def get_mail_service():
+    """Obtenir le service mail (initialisation paresseuse)"""
+    global mail_config, fastmail
+    
+    if fastmail is None:
+        if not all([settings.MAIL_USERNAME, settings.MAIL_PASSWORD, settings.MAIL_SERVER]):
+            logger.warning("Configuration email incomplète - service email désactivé")
+            return None
+        
+        try:
+            mail_config = ConnectionConfig(
+                MAIL_USERNAME=settings.MAIL_USERNAME,
+                MAIL_PASSWORD=settings.MAIL_PASSWORD,
+                MAIL_FROM=settings.MAIL_FROM or settings.MAIL_USERNAME,
+                MAIL_PORT=settings.MAIL_PORT,
+                MAIL_SERVER=settings.MAIL_SERVER,
+                MAIL_FROM_NAME=settings.MAIL_FROM_NAME,
+                MAIL_STARTTLS=settings.MAIL_TLS,
+                MAIL_SSL_TLS=settings.MAIL_SSL,
+                USE_CREDENTIALS=True,
+                VALIDATE_CERTS=True
+            )
+            fastmail = FastMail(mail_config)
+            logger.info("Service email initialisé")
+        except Exception as e:
+            logger.error(f"Erreur lors de l'initialisation du service email: {e}")
+            return None
+    
+    return fastmail
 
 
 class EmailService:
@@ -33,6 +50,11 @@ class EmailService:
         invite_token: str
     ):
         """Envoyer une invitation famille"""
+        mail_service = get_mail_service()
+        if mail_service is None:
+            logger.warning("Service email non disponible - email non envoyé")
+            return
+        
         try:
             base_url = getattr(settings, "APP_BASE_URL", "") or ""
             invite_url = f"{base_url.rstrip('/')}/invite/{invite_token}" if base_url else f"/invite/{invite_token}"
@@ -54,7 +76,7 @@ class EmailService:
                 subtype="html"
             )
             
-            await fastmail.send_message(message)
+            await mail_service.send_message(message)
             logger.info(f"Email d'invitation envoyé à {to_email}")
             
         except Exception as e:
@@ -64,6 +86,11 @@ class EmailService:
     @staticmethod
     async def send_password_reset(to_email: str, reset_token: str):
         """Envoyer un email de réinitialisation de mot de passe"""
+        mail_service = get_mail_service()
+        if mail_service is None:
+            logger.warning("Service email non disponible - email non envoyé")
+            return
+        
         try:
             base_url = getattr(settings, "APP_BASE_URL", "") or ""
             reset_url = f"{base_url.rstrip('/')}/reset-password/{reset_token}" if base_url else f"/reset-password/{reset_token}"
@@ -86,7 +113,7 @@ class EmailService:
                 subtype="html"
             )
             
-            await fastmail.send_message(message)
+            await mail_service.send_message(message)
             logger.info(f"Email de réinitialisation envoyé à {to_email}")
             
         except Exception as e:
@@ -96,6 +123,11 @@ class EmailService:
     @staticmethod
     async def send_welcome_email(to_email: str, user_name: str):
         """Envoyer un email de bienvenue"""
+        mail_service = get_mail_service()
+        if mail_service is None:
+            logger.warning("Service email non disponible - email non envoyé")
+            return
+        
         try:
             message = MessageSchema(
                 subject="Bienvenue sur Gestion Financière",
@@ -119,7 +151,7 @@ class EmailService:
                 subtype="html"
             )
             
-            await fastmail.send_message(message)
+            await mail_service.send_message(message)
             logger.info(f"Email de bienvenue envoyé à {to_email}")
             
         except Exception as e:
@@ -135,6 +167,11 @@ class EmailService:
         envelope_name: str
     ):
         """Envoyer une alerte de transaction importante"""
+        mail_service = get_mail_service()
+        if mail_service is None:
+            logger.warning("Service email non disponible - email non envoyé")
+            return
+        
         try:
             message = MessageSchema(
                 subject="Alerte Transaction Importante",
@@ -157,7 +194,7 @@ class EmailService:
                 subtype="html"
             )
             
-            await fastmail.send_message(message)
+            await mail_service.send_message(message)
             logger.info(f"Alerte transaction envoyée à {to_email}")
             
         except Exception as e:

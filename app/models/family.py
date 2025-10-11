@@ -1,5 +1,5 @@
 from sqlalchemy import Column, String, DateTime, Boolean, Text, ForeignKey, Enum
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -72,7 +72,7 @@ class FamilyMember(Base):
     
     # Relations
     family = relationship("Family", back_populates="members")
-    user = relationship("User", back_populates="families")
+    user = relationship("User", back_populates="families", foreign_keys=[user_id])
     inviter = relationship("User", foreign_keys=[invited_by])
 
 

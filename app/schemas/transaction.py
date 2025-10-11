@@ -1,24 +1,42 @@
 from typing import Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from datetime import datetime, date
 from decimal import Decimal
+import uuid
 from app.models.transaction import TransactionType, TransactionStatus
 
 
 class TransactionCreate(BaseModel):
     """Création d'une transaction"""
     amount: Decimal = Field(..., gt=0)
-    currency: str = Field(default="XOF", regex="^[A-Z]{3}$")
+    currency: str = Field(default="XOF", pattern="^[A-Z]{3}$")
     type: TransactionType
     description: str = Field(..., min_length=1, max_length=500)
     merchant: Optional[str] = Field(None, max_length=255)
     category: Optional[str] = Field(None, max_length=100)
     subcategory: Optional[str] = Field(None, max_length=100)
     envelope_id: Optional[str] = None
+    account_id: Optional[str] = None
     transaction_date: date
     value_date: Optional[date] = None
     tags: Optional[list[str]] = None
     notes: Optional[str] = None
+    
+    @field_validator('envelope_id', 'account_id')
+    @classmethod
+    def validate_optional_uuid(cls, v):
+        """Valider strictement les UUID optionnels"""
+        if v is None or v == "":
+            return None
+        
+        if v == "string" or len(v) < 36:
+            return None
+        
+        try:
+            uuid.UUID(v)
+            return v
+        except (ValueError, AttributeError):
+            return None
 
 
 class TransactionUpdate(BaseModel):
@@ -93,6 +111,7 @@ class TransactionImportResponse(BaseModel):
 class TransactionFilters(BaseModel):
     """Filtres pour les transactions"""
     envelope_id: Optional[str] = None
+    account_id: Optional[str] = None
     category: Optional[str] = None
     merchant: Optional[str] = None
     type: Optional[TransactionType] = None

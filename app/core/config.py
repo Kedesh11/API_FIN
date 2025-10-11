@@ -53,11 +53,11 @@ class Settings(BaseSettings):
     OPEN_BANKING_API_KEY: Optional[str] = None
     
     # OpenAI Configuration
-    OPENAI_API_KEY: Optional[str] = None
+    OPENAI_API_KEY: Optional[str] = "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"
     OPENAI_MODEL_TRANSACTION: str = "gpt-4-turbo-preview"
     OPENAI_MODEL_INVESTMENT: str = "gpt-4"
     OPENAI_MODEL_ANOMALY: str = "gpt-4-turbo-preview"
-    OPENAI_MODEL_CHAT: str = "gpt-4-turbo-preview"
+    OPENAI_MODEL_CHAT: str = "gpt-5"
     OPENAI_MAX_TOKENS: int = 4000
     OPENAI_TEMPERATURE: float = 0.3
     # Optional Fernet key for encryption (preferred if provided)
@@ -76,7 +76,7 @@ class Settings(BaseSettings):
     APP_BASE_URL: Optional[str] = None
     
     # CORS
-    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:8080"]
+    CORS_ORIGINS: List[str] = ["*"]
     # Trusted hosts for production
     ALLOWED_HOSTS: List[str] = ["*"]
     
@@ -92,7 +92,7 @@ class Settings(BaseSettings):
     WEBSOCKET_HEARTBEAT_INTERVAL: int = 30
     
     class Config:
-        env_file = ".env"
+        env_file = ".env.local"
         case_sensitive = True
 
 

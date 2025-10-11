@@ -1,5 +1,5 @@
-from sqlalchemy import Column, String, DateTime, Boolean, Text, ForeignKey, JSONB, Enum, Index
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Column, String, DateTime, Boolean, Text, ForeignKey, Enum, Index, Numeric
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.core.database import Base

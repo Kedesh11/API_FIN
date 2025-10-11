@@ -11,7 +11,7 @@ class InvestmentCreate(BaseModel):
     description: Optional[str] = None
     type: InvestmentType
     amount_principal: Decimal = Field(..., gt=0)
-    currency: str = Field(default="XOF", regex="^[A-Z]{3}$")
+    currency: str = Field(default="XOF", pattern="^[A-Z]{3}$")
     allocation: Optional[Dict[str, float]] = None  # {asset_class: percentage}
     start_date: date
     expected_horizon_months: int = Field(..., ge=1, le=600)  # 1 mois à 50 ans

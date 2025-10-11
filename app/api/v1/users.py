@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.dependencies import get_current_user
-from app.schemas.user import UserProfile, UserUpdate, DeviceRegistration
-from app.schemas.auth import DeviceRegistration as AuthDeviceRegistration
+from app.schemas.user import UserProfile, UserUpdate
+from app.schemas.auth import DeviceRegistration
 from app.models.user import User, Device
 from app.services.auth_service import AuthService
 import logging

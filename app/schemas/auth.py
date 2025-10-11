@@ -34,8 +34,8 @@ class UserCreate(BaseModel):
     first_name: str = Field(..., min_length=1, max_length=100)
     last_name: str = Field(..., min_length=1, max_length=100)
     phone: Optional[str] = None
-    currency: str = Field(default="XOF", regex="^[A-Z]{3}$")
-    language: str = Field(default="fr", regex="^[a-z]{2}$")
+    currency: str = Field(default="XOF", pattern="^[A-Z]{3}$")
+    language: str = Field(default="fr", pattern="^[a-z]{2}$")
     timezone: str = Field(default="Africa/Libreville")
     
     # Consentements RGPD
@@ -59,13 +59,13 @@ class OAuthCallback(BaseModel):
     """Callback OAuth"""
     code: str
     state: Optional[str] = None
-    provider: str = Field(..., regex="^(google|apple|facebook)$")
+    provider: str = Field(..., pattern="^(google|apple|facebook)$")
 
 
 class DeviceRegistration(BaseModel):
     """Enregistrement d'un device"""
     device_id: str
-    device_type: str = Field(..., regex="^(ios|android|web)$")
+    device_type: str = Field(..., pattern="^(ios|android|web)$")
     device_name: str
     push_token: Optional[str] = None
     os_version: Optional[str] = None

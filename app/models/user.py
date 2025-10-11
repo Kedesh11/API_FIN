@@ -39,10 +39,10 @@ class User(Base):
     # Relations
     devices = relationship("Device", back_populates="user", cascade="all, delete-orphan")
     refresh_tokens = relationship("RefreshToken", back_populates="user", cascade="all, delete-orphan")
-    families = relationship("FamilyMember", back_populates="user")
+    families = relationship("FamilyMember", back_populates="user", foreign_keys="[FamilyMember.user_id]")
     envelopes = relationship("Envelope", back_populates="user")
-    transactions = relationship("Transaction", back_populates="user")
-    investments = relationship("Investment", back_populates="user")
+    transactions = relationship("Transaction", back_populates="user", foreign_keys="[Transaction.user_id]")
+    investments = relationship("Investment", back_populates="user", foreign_keys="[Investment.owner_user_id]")
     audit_logs = relationship("AuditLog", back_populates="user")
     notifications = relationship("Notification", back_populates="user")
     ml_requests = relationship("MLRequest", back_populates="user")

@@ -8,7 +8,7 @@ class FamilyCreate(BaseModel):
     """Création d'une famille"""
     name: str = Field(..., min_length=1, max_length=255)
     description: Optional[str] = None
-    currency: str = Field(default="XOF", regex="^[A-Z]{3}$")
+    currency: str = Field(default="XOF", pattern="^[A-Z]{3}$")
     timezone: str = Field(default="Africa/Libreville")
     approval_required_amount: Optional[str] = None
 
@@ -17,7 +17,7 @@ class FamilyUpdate(BaseModel):
     """Mise à jour d'une famille"""
     name: Optional[str] = Field(None, min_length=1, max_length=255)
     description: Optional[str] = None
-    currency: Optional[str] = Field(None, regex="^[A-Z]{3}$")
+    currency: Optional[str] = Field(None, pattern="^[A-Z]{3}$")
     timezone: Optional[str] = None
     approval_required_amount: Optional[str] = None
 

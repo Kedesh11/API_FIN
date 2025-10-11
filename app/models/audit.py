@@ -1,5 +1,5 @@
-from sqlalchemy import Column, String, DateTime, Text, ForeignKey, JSONB, Enum, Index
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Column, String, DateTime, Text, ForeignKey, Enum, Index
+from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -37,7 +37,7 @@ class AuditLog(Base):
     # Détails de l'action
     description = Column(Text, nullable=True)
     diff = Column(JSONB, nullable=True)  # Différences avant/après
-    metadata = Column(JSONB, nullable=True)  # Métadonnées supplémentaires
+    audit_metadata = Column(JSONB, nullable=True)  # Métadonnées supplémentaires
     
     # Informations réseau
     ip_address = Column(String(45), nullable=True)  # Support IPv6
